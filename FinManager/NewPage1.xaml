@@ -1,0 +1,23 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CircleChartApp.MainPage">
+
+    <StackLayout Padding="20" Spacing="15">
+        <Entry x:Name="CategoryEntry" Placeholder="Category" />
+        <Entry x:Name="NumberEntry" Placeholder="Number" Keyboard="Numeric" />
+
+        <Button Text="Add" Clicked="OnAdd" />
+        <Button Text="Clear" Clicked="OnClear" />
+
+        <ContentView x:Name="ChartView" HeightRequest="300" />
+
+        <ListView ItemsSource="{Binding Items}" HeightRequest="200">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Text="{Binding Category}" Detail="{Binding Number, StringFormat='{0:N2}'}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </StackLayout>
+
+</ContentPage>
